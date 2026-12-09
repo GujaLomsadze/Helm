@@ -308,15 +308,16 @@ window.HelmAgents = (function () {
     PF.load().then(drawProf);
     PF.cost(30).then((c) => { cost = c; drawProf(); }).catch(() => { /* meters are a convenience */ });
     PF.onChange(() => { if (profBox.isConnected) drawProf(); });
+    const sec = (...kids) => h("div", { class: "ag-sec" }, ...kids);
     const f = h("form", { class: "ag-form" },
       from ? h("div", { class: "ag-from" }, "Folder from " + from.name) : null,
-      chooser ? [h("span", { class: "ag-lab" }, "Agent"), chooser] : null,
-      profLab, profBox, profWarn,
-      h("label", { class: "ag-lab", for: "ag-dir" }, "Folder ", h("span", { class: "ag-opt" }, "type a path for suggestions · ☆ pins it")),
-      h("div", { class: "ag-dir-row" }, dir, pin), list, chips,
-      h("label", { class: "ag-lab", for: "ag-name" }, "Name ", h("span", { class: "ag-opt" }, "optional · shown on its card")), name,
-      h("label", { class: "ag-lab", for: "ag-prompt" }, "First prompt"), prompt,
-      h("div", { class: "ag-go" }, go, err),
+      chooser ? sec(h("span", { class: "ag-lab" }, "Agent"), chooser) : null,
+      sec(profLab, profBox, profWarn),
+      sec(h("label", { class: "ag-lab", for: "ag-dir" }, "Folder ", h("span", { class: "ag-opt" }, "type a path for suggestions · ☆ pins it")),
+        h("div", { class: "ag-dir-row" }, dir, pin), list, chips),
+      sec(h("label", { class: "ag-lab", for: "ag-name" }, "Name ", h("span", { class: "ag-opt" }, "optional · shown on its card")), name),
+      sec(h("label", { class: "ag-lab", for: "ag-prompt" }, "First prompt"), prompt),
+      h("div", { class: "ag-sec ag-go" }, go, err),
       h("p", { class: "meta" }, on
         ? "Runs the agent in a terminal owned by Helm. Closing this drawer keeps it running. If Helm restarts, resume it from its card."
         : view && !view.terminals_supported ? "Terminals don't run on this system (native Windows)."
