@@ -24,7 +24,9 @@ function h(tag, props, ...kids) {
 
 // Per-cell ASCII bars: 20 cells, each coloured by its own position (picked design "B").
 const CELLS = 20;
-const RGB = { red: [255, 90, 74], amber: [255, 178, 122], green: [92, 255, 157], yellow: [255, 214, 107], hot: [255, 74, 61], deep: [255, 40, 60] };
+const PHOSPHOR_RGB = { red: [255, 90, 74], amber: [255, 178, 122], green: [92, 255, 157], yellow: [255, 214, 107], hot: [255, 74, 61], deep: [255, 40, 60] };
+const DAY_RGB = { red: [217, 72, 59], amber: [214, 128, 48], green: [30, 125, 79], yellow: [184, 134, 11], hot: [180, 35, 24], deep: [140, 20, 30] }; // readable on white
+let RGB = document.documentElement.dataset.theme === "light" ? DAY_RGB : PHOSPHOR_RGB;
 const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * Math.min(1, Math.max(0, t))));
 // progress: red → amber → green, so a bar only shows green near the finish
 const progCell = (i) => (i < 12 ? mix(RGB.red, RGB.amber, i / 11) : mix(RGB.amber, RGB.green, (i - 11) / 8));
@@ -536,6 +538,13 @@ if (!window.HLM_FIXTURES) {
     render();
   };
   kit.load().then(agentsLoaded);
+  // ⚙ theme switch: cell-bar colours are baked into the keyed cards, so redraw them
+  addEventListener("helm-theme", () => {
+    RGB = document.documentElement.dataset.theme === "light" ? DAY_RGB : PHOSPHOR_RGB;
+    cards.clear();
+    $("grid").replaceChildren();
+    render();
+  });
   setInterval(() => kit.load().then(agentsLoaded), 60000); // a newly used agent brings its controls
   if (window.HelmSounds) HelmSounds.mount($("sound"));
   connect();

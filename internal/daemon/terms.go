@@ -16,7 +16,7 @@ import (
 )
 
 // Agents started from the dashboard, each running in a pty owned by the daemon. On
-// unless the user turns it off in the Card layout drawer (stored server-side). The same Host/Origin guard as every route applies.
+// unless the user turns it off in the ⚙ Settings drawer (stored server-side). The same Host/Origin guard as every route applies.
 
 // settingTerminals keeps the key from when terminals were experimental, so the choice survives.
 const settingTerminals = "experimental_terminals"
@@ -144,7 +144,7 @@ func (s *Server) listTerms(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) startTerm(w http.ResponseWriter, r *http.Request) {
 	if !s.termsOn.Load() {
-		http.Error(w, "terminals are off (⚙ Card layout → Terminals)", http.StatusForbidden)
+		http.Error(w, "terminals are off (⚙ Settings → Terminals)", http.StatusForbidden)
 		return
 	}
 	var sp term.Spec

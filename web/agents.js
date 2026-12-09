@@ -187,7 +187,7 @@ window.HelmAgents = (function () {
       () => show("new", { dir: s.cwd, name: s.name, agent: agentOf(s) }), { disabled: !on });
     const copy = act("copy", "» Copy resume command", "Paste it into any terminal.", resumeCmd(s), (b) => copyText(resumeCmd(s), b));
     const off = !view.terminals_supported ? "Terminals don't run on this system (native Windows); copy the command instead."
-      : !on ? "Terminals are off. Turn them on in ⚙ Card layout → Terminals." : "";
+      : !on ? "Terminals are off. Turn them on in ⚙ Settings → Terminals." : "";
     main.replaceChildren(h("div", { class: "ag-ext" },
       h("p", { class: "ag-intro" }, !resumable(s)
         ? "Helm knows this session by its folder only, so it can't resume it. You can start a fresh agent there."
@@ -320,7 +320,7 @@ window.HelmAgents = (function () {
       h("p", { class: "meta" }, on
         ? "Runs the agent in a terminal owned by Helm. Closing this drawer keeps it running. If Helm restarts, resume it from its card."
         : view && !view.terminals_supported ? "Terminals don't run on this system (native Windows)."
-        : "Terminals are off. Turn them on in ⚙ Card layout → Terminals."));
+        : "Terminals are off. Turn them on in ⚙ Settings → Terminals."));
     f.addEventListener("click", (e) => {
       const b = e.target.closest("[data-dir]");
       if (b) { dir.value = b.dataset.dir; name.placeholder = base(dir.value); drawDirs(); }

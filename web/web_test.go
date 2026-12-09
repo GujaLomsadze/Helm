@@ -9,7 +9,7 @@ import (
 )
 
 func TestAssetsEmbedded(t *testing.T) {
-	for _, p := range []string{"index.html", "app.js", "editor.js", "theme.css", "limits.html", "limits.js", "limits.css", "stats.html", "stats.js", "stats.css", "term.html", "term.js", "agents.js", "agentkit.js", "sounds.js", "profiles.html", "profiles-page.js", "profiles-page.css", "ui.html", "ui.js", "icons/claude.svg", "icons/codex.svg", "vendor/xterm.js", "vendor/xterm.css", "vendor/addon-fit.js", "vendor/LICENSE-xterm.txt", "fonts/VT323-Regular.ttf", "fonts/IBMPlexMono-Regular.ttf", "fonts/IBMPlexMono-SemiBold.ttf"} {
+	for _, p := range []string{"index.html", "themes.js", "app.js", "editor.js", "theme.css", "limits.html", "limits.js", "limits.css", "stats.html", "stats.js", "stats.css", "term.html", "term.js", "agents.js", "agentkit.js", "sounds.js", "profiles.html", "profiles-page.js", "profiles-page.css", "ui.html", "ui.js", "icons/claude.svg", "icons/codex.svg", "vendor/xterm.js", "vendor/xterm.css", "vendor/addon-fit.js", "vendor/LICENSE-xterm.txt", "fonts/VT323-Regular.ttf", "fonts/IBMPlexMono-Regular.ttf", "fonts/IBMPlexMono-SemiBold.ttf", "fonts/SourceSans3-400.woff2", "fonts/SourceSans3-600.woff2", "fonts/SourceSans3-700.woff2"} {
 		if _, err := fs.Stat(FS, p); err != nil {
 			t.Errorf("missing %s: %v", p, err)
 		}
@@ -178,7 +178,7 @@ func TestTerminalsWiring(t *testing.T) {
 // outside :root; the rgba() tints still written inline may not grow (move them to tokens).
 func TestColoursAreTokens(t *testing.T) {
 	rgbaBudget := map[string]int{"theme.css": 47, "limits.css": 11, "stats.css": 6, "profiles-page.css": 0, "ui.html": 0, "term.html": 0}
-	root := regexp.MustCompile(`(?s):root\s*\{[^}]*\}`)
+	root := regexp.MustCompile(`(?s):root(\[data-theme="[a-z]+"\])?\s*\{[^}]*\}`) // a theme block is a token set too
 	hex := regexp.MustCompile(`#[0-9A-Fa-f]{3,8}\b`)
 	rgba := regexp.MustCompile(`rgba?\(`)
 	for f, budget := range rgbaBudget {

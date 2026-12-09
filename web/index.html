@@ -6,6 +6,7 @@
 <title>Helm</title>
 <link rel="icon" href="icons/helm.svg" type="image/svg+xml">
 <link rel="stylesheet" href="theme.css">
+<script src="themes.js"></script>
 <link rel="stylesheet" href="vendor/xterm.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
     <a class="btn btn-secondary" href="profiles.html">Profiles</a>
     <button class="btn btn-secondary" id="agent-open" type="button" aria-haspopup="dialog" hidden>+ Agent</button>
     <button class="btn btn-secondary icon-btn snd" id="sound" type="button" aria-label="Sound effects" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
-    <button class="btn btn-secondary icon-btn" id="layout-open" type="button" aria-haspopup="dialog" aria-label="Card layout" title="Card layout">⚙</button>
+    <button class="btn btn-secondary icon-btn" id="layout-open" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings">⚙</button>
     <button class="btn btn-secondary icon-btn" id="power" type="button" aria-label="Stop Helm" title="Stop Helm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></button>
   </nav>
 </header>
@@ -50,7 +51,7 @@
 </div>
 <div class="scanlines" aria-hidden="true"></div>
 <dialog class="panel drawer" id="layout" aria-labelledby="layout-title">
-  <div class="drawer-head"><h2 class="drawer-title" id="layout-title">⚙ Card layout</h2>
+  <div class="drawer-head"><h2 class="drawer-title" id="layout-title">⚙ Settings</h2>
     <button class="btn btn-secondary" id="layout-close" type="button" aria-label="Close">✕</button></div>
   <div class="drawer-body" id="layout-body"></div>
   <div class="drawer-foot"><span class="meta">Changes apply live and are saved in this browser.</span>

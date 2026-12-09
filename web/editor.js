@@ -68,7 +68,12 @@
 
   function draw() {
     const shown = layout.slots.filter((s) => s.on).length;
+    const theme = window.HelmTheme ? HelmTheme.pick() : "phosphor";
     body.replaceChildren(
+      h("section", { class: "ed-group" }, h("h3", null, "Theme"),
+        h("div", { class: "ed-row" }, [["phosphor", "Phosphor"], ["light", "Helm Day"], ["auto", "Auto"]].map(([k, label]) =>
+          h("button", { class: "btn btn-secondary", type: "button", "aria-pressed": theme === k ? "true" : "false", "data-theme-pick": k }, label))),
+        h("p", { class: "meta" }, "Helm Day is light. Auto follows your system. Saved in this browser.")),
       h("section", { class: "ed-group" }, h("h3", null, "Presets"),
         h("div", { class: "ed-row" }, Object.keys(PRESETS).map((name) =>
           h("button", { class: "btn btn-secondary", type: "button", "aria-pressed": layout.preset === name ? "true" : "false", "data-preset": name }, name)))),
@@ -95,7 +100,8 @@
   body.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t) return;
-    if (t.dataset.preset) { const p = presetLayout(t.dataset.preset); p.areas = layout.areas; p.grid = layout.grid; setLayout(p); draw(); }
+    if (t.dataset.themePick) { HelmTheme.set(t.dataset.themePick); draw(); }
+    else if (t.dataset.preset) { const p = presetLayout(t.dataset.preset); p.areas = layout.areas; p.grid = layout.grid; setLayout(p); draw(); }
     else if (t.dataset.grid) { const [k, n] = t.dataset.grid.split(":"); update((l) => { l.grid[k] = Number(n); }); }
     else if (t.dataset.move) { const [a, b] = t.dataset.move.split(":").map(Number); move(a, b); }
     else if (t.dataset.tog === "opt:terminals") {

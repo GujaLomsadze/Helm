@@ -204,8 +204,8 @@ function draw(plot, id, c, d, p, hits) {
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${c.title}: ${Math.round(p.used)}% used` }, plot);
   const gid = "fill-" + id;
   const g = svgEl("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, svgEl("defs", {}, svg));
-  svgEl("stop", { offset: 0, "stop-color": "#FF5A4A", "stop-opacity": 0.22 }, g);
-  svgEl("stop", { offset: 1, "stop-color": "#FF5A4A", "stop-opacity": 0 }, g);
+  svgEl("stop", { offset: 0, "stop-color": getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), "stop-opacity": 0.22 }, g);
+  svgEl("stop", { offset: 1, "stop-color": getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), "stop-opacity": 0 }, g);
 
   // zone bands: same 50/80 thresholds as the header usage colours
   svgEl("rect", { class: "band-y", x: m.l, width: W - m.l - m.r, y: y(80), height: y(50) - y(80) }, svg);

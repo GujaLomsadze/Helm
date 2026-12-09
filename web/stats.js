@@ -26,6 +26,8 @@ function sv(tag, attrs, parent, text) {
   return el;
 }
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// a #rrggbb theme token at alpha a, for SVG attributes and inline styles
+const tint = (v, a) => { const x = parseInt(css(v).slice(1), 16); return `rgba(${x >> 16},${(x >> 8) & 255},${x & 255},${a})`; };
 const money = (v) => "$" + (v || 0).toFixed(2);
 const tok = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n || 0)));
 function dur(sec) {
@@ -138,7 +140,7 @@ function drawKpis() {
   if (series.length > 1) {
     const mx = Math.max(...series, 0.01), n = series.length - 1;
     const pts = series.map((v, i) => [(i / n) * 100, 24 - (v / mx) * 20]);
-    sv("path", { d: "M0,26 " + pts.map((p) => "L" + p[0] + "," + p[1]).join(" ") + " L100,26 Z", fill: "rgba(255,90,74,0.12)" }, spark);
+    sv("path", { d: "M0,26 " + pts.map((p) => "L" + p[0] + "," + p[1]).join(" ") + " L100,26 Z", fill: tint("--accent", 0.12) }, spark);
     sv("path", { d: "M" + pts.map((p) => p.join(",")).join(" L"), fill: "none", stroke: css("--accent"), "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }, spark);
   }
   const kpi = (lab, num, sub, extra) => h("div", { class: "st-kpi" }, h("span", { class: "k-lab" }, lab), num, extra, h("span", { class: "k-sub" }, sub));
@@ -236,7 +238,7 @@ function drawWaits() {
   const mx = Math.max(...counts, 1), slot = (Wd - L * 2) / BK.length, bw = slot * 0.7;
   counts.forEach((c, i) => {
     const x = L + slot * i + (slot - bw) / 2, hh = ((H - T - B) * c) / mx;
-    if (c) sv("rect", { x, y: H - B - hh, width: bw, height: hh, rx: 3, fill: i >= 4 ? css("--t-wait") : "rgba(255,178,122,0.45)" }, svg);
+    if (c) sv("rect", { x, y: H - B - hh, width: bw, height: hh, rx: 3, fill: i >= 4 ? css("--t-wait") : tint("--t-wait", 0.45) }, svg);
     sv("text", { class: "st-lbl", x: x + bw / 2, y: H - B - hh - 5, "text-anchor": "middle" }, svg, String(c));
     sv("text", { class: "st-ax", x: x + bw / 2, y: H - 7, "text-anchor": "middle" }, svg, BK[i][2]);
     hover(sv("rect", { class: "st-hit", x: L + slot * i, y: 0, width: slot, height: H - B }, svg), () => [h("div", null, "Answered in " + BK[i][2]),
@@ -252,7 +254,7 @@ function drawWaits() {
 function drawHeat() {
   const days7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const mx = Math.max(...res.heat.flat(), 1);
-  const color = (v) => (v === 0 ? css("--track") : `rgba(255,90,74,${(0.18 + 0.82 * (v / mx)).toFixed(2)})`);
+  const color = (v) => (v === 0 ? css("--track") : tint("--accent", (0.18 + 0.82 * (v / mx)).toFixed(2)));
   const kids = [h("span"), ...Array.from({ length: 24 }, (_, hh) => h("span", { class: "hl" }, hh % 3 === 0 ? String(hh).padStart(2, "0") : ""))];
   res.heat.forEach((row, di) => {
     kids.push(h("span", { class: "dl" }, days7[di]));
@@ -274,7 +276,7 @@ function drawTools() {
   const mx = res.tools[0].calls;
   $("tools").replaceChildren(...res.tools.map((t) => {
     const ok = t.calls - t.fails;
-    const tr = h("div", { class: "st-btrack" }, ok ? h("i", { style: `width:${(ok / mx) * 100}%;background:var(--accent);box-shadow:0 0 6px rgba(255,90,74,.45)` }) : null,
+    const tr = h("div", { class: "st-btrack" }, ok ? h("i", { style: `width:${(ok / mx) * 100}%;background:var(--accent);box-shadow:0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)` }) : null,
       t.fails ? h("i", { class: "st-sw-fail", style: `width:${(t.fails / mx) * 100}%;min-width:3px` }) : null);
     hover(tr, () => [h("div", null, t.name), h("div", null, h("b", null, String(t.calls)), " calls"), trow(css("--red"), "failed", t.fails + (t.fails ? " · " + ((t.fails / t.calls) * 100).toFixed(1) + "%" : ""))]);
     return h("div", { class: "st-brow" }, h("span", { class: "name", title: t.name }, t.name), tr,
@@ -328,8 +330,8 @@ function drawCtx() {
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Fullest context per session");
   const x = (p) => L + ((W - L - R) * Math.min(p, 100)) / 100;
-  sv("rect", { x: x(40), y: 0, width: x(60) - x(40), height: H - 22, fill: "rgba(255,214,107,0.05)" }, svg);
-  sv("rect", { x: x(60), y: 0, width: x(100) - x(60), height: H - 22, fill: "rgba(255,74,61,0.07)" }, svg);
+  sv("rect", { x: x(40), y: 0, width: x(60) - x(40), height: H - 22, fill: tint("--yellow", 0.05) }, svg);
+  sv("rect", { x: x(60), y: 0, width: x(100) - x(60), height: H - 22, fill: tint("--red", 0.07) }, svg);
   for (const p of [0, 40, 60, 100]) {
     sv("line", { class: "st-gl", x1: x(p), x2: x(p), y1: 0, y2: H - 22 }, svg);
     sv("text", { class: "st-ax", x: x(p), y: H - 6, "text-anchor": "middle" }, svg, p + "%");
